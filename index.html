@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Parent App - Complete Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #6737B8;
+            border-bottom: 3px solid #6737B8;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #1A3A5F;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #6737B8;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #6737B8;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        h4 {
+            color: #1A3A5F;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .screen-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .screen-list li {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-left: 4px solid #6737B8;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .screen-list li strong {
+            color: #6737B8;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h4 {
+            color: #6737B8;
+            margin-bottom: 10px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-completed {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .status-pending {
+            background: #FF9800;
+            color: white;
+        }
+        
+        .status-todo {
+            background: #9E9E9E;
+            color: white;
+        }
+        
+        .flowchart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #e0e0e0;
+            overflow-x: auto;
+        }
+        
+        .mermaid {
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        table th {
+            background: #6737B8;
+            color: white;
+            font-weight: bold;
+        }
+        
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .nav-flow {
+            background: #EAF6F9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .nav-flow strong {
+            color: #1A3A5F;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #6737B8;
+        }
+        
+        .toc {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .toc a {
+            color: #6737B8;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello Parent App - Complete Documentation</h1>
+        
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">1. Overview</a></li>
+                <li><a href="#architecture">2. App Architecture</a></li>
+                <li><a href="#screens">3. Screens & Components</a></li>
+                <li><a href="#flows">4. User Flows</a></li>
+                <li><a href="#features">5. Features & Functionalities</a></li>
+                <li><a href="#navigation">6. Navigation Structure</a></li>
+                <li><a href="#api">7. API Integration</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="overview">
+            <h2>1. Overview</h2>
+            <p><strong>Hello Parent App</strong> is a React Native mobile application built with Expo Router, designed to help parents stay connected with their child's school activities, messages, events, and educational content.</p>
+            
+            <h3>Technology Stack</h3>
+            <ul>
+                <li><strong>Framework:</strong> React Native 0.81.5</li>
+                <li><strong>Navigation:</strong> Expo Router 6.0.17</li>
+                <li><strong>State Management:</strong> React Hooks (useState, useEffect)</li>
+                <li><strong>UI Components:</strong> React Native Components, Expo Image, Linear Gradient</li>
+                <li><strong>Storage:</strong> AsyncStorage</li>
+                <li><strong>HTTP Client:</strong> Axios</li>
+                <li><strong>Animations:</strong> React Native Reanimated, Lottie</li>
+            </ul>
+        </div>
+
+        <div class="section" id="architecture">
+            <h2>2. App Architecture</h2>
+            
+            <div class="flowchart-container">
+                <div class="mermaid">
+graph TD
+    A[App Launch] --> B[Splash Screen]
+    B --> C{Check Auth}
+    C -->|Authenticated| D{Has Student?}
+    C -->|Not Authenticated| E[Login Screen]
+    D -->|Yes| F[Dashboard]
+    D -->|No| G[No Students Screen]
+    E --> H{Login Success}
+    H -->|Registered User| I{Has Students?}
+    H -->|New User| J[Registration]
+    I -->|Yes| F
+    I -->|No| G
+    J --> F
+    F --> K[Tab Navigation]
+    K --> L[Home/Dashboard]
+    K --> M[Messages]
+    K --> N[Child Profile]
+    K --> O[Help]
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="screens">
+            <h2>3. Screens & Components</h2>
+            
+            <h3>3.1 Authentication Flow Screens</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>Splash Screen</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Initial screen that checks authentication status and routes users accordingly. Handles token conversion from old .NET format.</p>
+                </li>
+                <li>
+                    <strong>Login Screen</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>User authentication with phone number and OTP verification. Stores user data and student information.</p>
+                </li>
+                <li>
+                    <strong>Registration Screen</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>New user registration flow with data collection and validation.</p>
+                </li>
+                <li>
+                    <strong>No Students Screen</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Displayed when user has no associated students. Provides options to contact support or view profile.</p>
+                </li>
+            </ul>
+
+            <h3>3.2 Main Application Screens</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>Dashboard (Home)</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Main screen displaying school information, quick actions, albums, fees, messages, events, and consents.</p>
+                </li>
+                <li>
+                    <strong>Messages Tab</strong> <span class="status-badge status-todo">Placeholder</span>
+                    <p>Currently shows placeholder. Full messages list functionality to be implemented.</p>
+                </li>
+                <li>
+                    <strong>Message Details</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Detailed view of individual messages with attachments, sender info, and recipients.</p>
+                </li>
+                <li>
+                    <strong>Child Profile Tab</strong> <span class="status-badge status-todo">Placeholder</span>
+                    <p>Placeholder screen for child profile information.</p>
+                </li>
+                <li>
+                    <strong>Help Tab</strong> <span class="status-badge status-todo">Placeholder</span>
+                    <p>Help and support information screen.</p>
+                </li>
+            </ul>
+
+            <h3>3.3 Stories Module</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>Stories Categories</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Browse story categories with filtering options.</p>
+                </li>
+                <li>
+                    <strong>Story List</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>List of stories within a selected category.</p>
+                </li>
+                <li>
+                    <strong>Story Image Viewer</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Interactive story viewing with image navigation, audio playback, and progress tracking.</p>
+                </li>
+                <li>
+                    <strong>Story Summary</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Post-story summary with quiz, vocabulary, related stories, and subscription options.</p>
+                </li>
+            </ul>
+
+            <h3>3.4 Profile & Settings</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>Parent Profile</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>View and edit parent profile information.</p>
+                </li>
+                <li>
+                    <strong>Settings</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>App settings including logout functionality.</p>
+                </li>
+                <li>
+                    <strong>Helpline</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Contact helpline information and support.</p>
+                </li>
+                <li>
+                    <strong>Contact Us</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Contact form for reaching out to support.</p>
+                </li>
+            </ul>
+
+            <h3>3.5 Additional Screens</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>Consent Details</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>View detailed consent information and respond to consent requests.</p>
+                </li>
+            </ul>
+
+            <h3>3.6 Reusable Components</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>LoadingDialog</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Custom loading dialog with animated progress bar and app icon.</p>
+                </li>
+                <li>
+                    <strong>SideDrawer</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Navigation drawer with menu items and user information.</p>
+                </li>
+                <li>
+                    <strong>Toast</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>Toast notification system for user feedback.</p>
+                </li>
+                <li>
+                    <strong>HelloParentLogo</strong> <span class="status-badge status-completed">Completed</span>
+                    <p>SVG logo component with three nested figures.</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section" id="flows">
+            <h2>4. User Flows</h2>
+            
+            <h3>4.1 Authentication Flow</h3>
+            <div class="flowchart-container">
+                <div class="mermaid">
+flowchart TD
+    Start([App Start]) --> Splash[Splash Screen]
+    Splash --> CheckAuth{Check Authentication}
+    CheckAuth -->|Has Auth Token| CheckStudent{Has Student ID?}
+    CheckAuth -->|No Auth Token| Login[Login Screen]
+    CheckStudent -->|Yes| Dashboard[Dashboard]
+    CheckStudent -->|No| NoStudents[No Students Screen]
+    
+    Login --> EnterPhone[Enter Phone Number]
+    EnterPhone --> RequestOTP[Request OTP]
+    RequestOTP --> EnterOTP[Enter OTP]
+    EnterOTP --> VerifyOTP{Verify OTP}
+    VerifyOTP -->|Success| CheckRegistered{User Registered?}
+    VerifyOTP -->|Failed| ShowError[Show Error]
+    ShowError --> EnterOTP
+    
+    CheckRegistered -->|Yes| CheckStudents{Has Students?}
+    CheckRegistered -->|No| Registration[Registration Screen]
+    
+    CheckStudents -->|Yes| SaveData[Save User Data]
+    CheckStudents -->|No| NoStudents
+    SaveData --> Dashboard
+    
+    Registration --> CompleteReg[Complete Registration]
+    CompleteReg --> Dashboard
+    
+    NoStudents --> Contact[Contact Support]
+    NoStudents --> Profile[View Profile]
+    NoStudents --> Logout[Logout]
+                </div>
+            </div>
+
+            <h3>4.2 Dashboard Flow</h3>
+            <div class="flowchart-container">
+                <div class="mermaid">
+flowchart TD
+    Dashboard[Dashboard Screen] --> LoadData[Load Dashboard Data]
+    LoadData --> DisplayData[Display Sections]
+    
+    DisplayData --> QuickActions[Quick Actions]
+    DisplayData --> Albums[Albums Section]
+    DisplayData --> Fees[Fees Section]
+    DisplayData --> Messages[Messages Section]
+    DisplayData --> Events[Events Section]
+    DisplayData --> Consents[Consents Section]
+    
+    QuickActions --> ActionClick{Action Clicked}
+    ActionClick -->|Stories| StoriesFlow[Stories Flow]
+    ActionClick -->|Other| TODO[To Be Implemented]
+    
+    Albums --> AlbumClick[Album Click]
+    AlbumClick --> AlbumDetails[Album Details - TODO]
+    
+    Fees --> FeeClick[Fee Item Click]
+    FeeClick --> FeeDetails[Fee Details - TODO]
+    
+    Messages --> MessageClick[Message Click]
+    MessageClick --> MessageDetails[Message Details Screen]
+    
+    Events --> EventClick[Event Click]
+    EventClick --> EventDetails[Event Details - TODO]
+    
+    Consents --> ConsentClick[Consent Click]
+    ConsentClick --> ConsentDetails[Consent Details Screen]
+    
+    Dashboard --> MenuButton[Menu Button]
+    MenuButton --> SideDrawer[Side Drawer]
+    SideDrawer --> Settings[Settings]
+    SideDrawer --> Stories[Stories]
+    SideDrawer --> Profile[Parent Profile]
+    SideDrawer --> Helpline[Helpline]
+                </div>
+            </div>
+
+            <h3>4.3 Stories Flow</h3>
+            <div class="flowchart-container">
+                <div class="mermaid">
+flowchart TD
+    StoriesEntry[Enter Stories] --> Categories[Stories Categories Screen]
+    Categories --> SelectCategory[Select Category]
+    SelectCategory --> StoryList[Story List Screen]
+    
+    StoryList --> SelectStory[Select Story]
+    SelectStory --> StoryViewer[Story Image Viewer]
+    
+    StoryViewer --> NavigatePages[Navigate Pages]
+    NavigatePages --> NextPage[Next Page]
+    NavigatePages --> PrevPage[Previous Page]
+    NavigatePages --> PlayAudio[Play Audio]
+    NavigatePages --> Progress[Track Progress]
+    
+    StoryViewer --> StoryEnd{Story Complete?}
+    StoryEnd -->|Yes| Summary[Story Summary Screen]
+    StoryEnd -->|No| NavigatePages
+    
+    Summary --> Quiz[Quiz Section]
+    Summary --> Vocabulary[Vocabulary Section]
+    Summary --> RelatedStories[Related Stories]
+    Summary --> Subscribe[Subscribe CTA]
+    Summary --> Testimonials[Testimonials]
+    
+    Quiz --> QuizAction[Quiz Action - TODO]
+    Vocabulary --> VocabAction[Vocabulary Action - TODO]
+    RelatedStories --> StoryClick[Story Click]
+    StoryClick --> StoryViewer
+    Subscribe --> SubscribeAction[Subscribe - TODO]
+                </div>
+            </div>
+
+            <h3>4.4 Message Flow</h3>
+            <div class="flowchart-container">
+                <div class="mermaid">
+flowchart TD
+    MessagesEntry[Enter Messages] --> MessageList[Message List]
+    MessageList --> SelectMessage[Select Message]
+    SelectMessage --> MessageDetails[Message Details Screen]
+    
+    MessageDetails --> ViewContent[View Message Content]
+    MessageDetails --> ViewAttachments[View Attachments]
+    ViewAttachments --> ImageAttach[Image Attachments]
+    ViewAttachments --> FileAttach[File Attachments]
+    ViewAttachments --> VideoAttach[Video Attachments]
+    
+    MessageDetails --> ViewRecipients[View Recipients]
+    MessageDetails --> Reply[Reply - TODO]
+    MessageDetails --> Forward[Forward - TODO]
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="features">
+            <h2>5. Features & Functionalities</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Authentication <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>Phone number login</li>
+                        <li>OTP verification</li>
+                        <li>Token management</li>
+                        <li>Auto-login on app restart</li>
+                        <li>Token migration from .NET format</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Dashboard <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>School logo and name display</li>
+                        <li>Quick action tiles</li>
+                        <li>Albums gallery</li>
+                        <li>Pending fees display</li>
+                        <li>Recent messages preview</li>
+                        <li>Upcoming events</li>
+                        <li>Pending consents</li>
+                        <li>Pull-to-refresh</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Stories Module <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>Category browsing</li>
+                        <li>Story listing</li>
+                        <li>Image-based story viewer</li>
+                        <li>Audio playback</li>
+                        <li>Progress tracking</li>
+                        <li>Story summary with quiz</li>
+                        <li>Vocabulary learning</li>
+                        <li>Related stories</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Messages <span class="status-badge status-completed">Partial</span></h4>
+                    <ul>
+                        <li>Message list on dashboard</li>
+                        <li>Message details view</li>
+                        <li>Attachment viewing</li>
+                        <li>Recipient information</li>
+                        <li>Full messages tab (TODO)</li>
+                        <li>Reply functionality (TODO)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Consents <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>Consent list on dashboard</li>
+                        <li>Consent details view</li>
+                        <li>Consent response (TODO)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Profile Management <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>Parent profile view</li>
+                        <li>Profile editing</li>
+                        <li>Student information</li>
+                        <li>School information</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Navigation <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>Tab-based navigation</li>
+                        <li>Stack navigation</li>
+                        <li>Side drawer menu</li>
+                        <li>Deep linking support</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>UI/UX <span class="status-badge status-completed">✓</span></h4>
+                    <ul>
+                        <li>Custom loading dialogs</li>
+                        <li>Toast notifications</li>
+                        <li>Haptic feedback</li>
+                        <li>Pull-to-refresh</li>
+                        <li>Error handling</li>
+                        <li>Gradient backgrounds</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="navigation">
+            <h2>6. Navigation Structure</h2>
+            
+            <h3>6.1 Stack Navigation (Root)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Screen</th>
+                        <th>Route</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Splash</td>
+                        <td><code>/splash</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Initial screen, checks auth state</td>
+                    </tr>
+                    <tr>
+                        <td>Login</td>
+                        <td><code>/login</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>User authentication</td>
+                    </tr>
+                    <tr>
+                        <td>Registration</td>
+                        <td><code>/registration</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>New user registration</td>
+                    </tr>
+                    <tr>
+                        <td>No Students</td>
+                        <td><code>/no-students</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Displayed when no students found</td>
+                    </tr>
+                    <tr>
+                        <td>Dashboard (Tabs)</td>
+                        <td><code>/(tabs)</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Main tab navigation container</td>
+                    </tr>
+                    <tr>
+                        <td>Parent Profile</td>
+                        <td><code>/parent-profile</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Parent profile screen</td>
+                    </tr>
+                    <tr>
+                        <td>Settings</td>
+                        <td><code>/settings</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>App settings</td>
+                    </tr>
+                    <tr>
+                        <td>Helpline</td>
+                        <td><code>/helpline</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Helpline information</td>
+                    </tr>
+                    <tr>
+                        <td>Contact Us</td>
+                        <td><code>/contact-us</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Contact form</td>
+                    </tr>
+                    <tr>
+                        <td>Stories Categories</td>
+                        <td><code>/stories/index</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Story categories</td>
+                    </tr>
+                    <tr>
+                        <td>Story List</td>
+                        <td><code>/stories/list</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Stories in a category</td>
+                    </tr>
+                    <tr>
+                        <td>Story Viewer</td>
+                        <td><code>/stories/image</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Interactive story viewer</td>
+                    </tr>
+                    <tr>
+                        <td>Story Summary</td>
+                        <td><code>/stories/summary</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Post-story summary</td>
+                    </tr>
+                    <tr>
+                        <td>Message Details</td>
+                        <td><code>/message-details</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Individual message view</td>
+                    </tr>
+                    <tr>
+                        <td>Consent Details</td>
+                        <td><code>/consent-details</code></td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td>Consent information and response</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>6.2 Tab Navigation</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tab</th>
+                        <th>Route</th>
+                        <th>Icon</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Home</td>
+                        <td><code>/(tabs)/index</code></td>
+                        <td>Home</td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Messages</td>
+                        <td><code>/(tabs)/messages</code></td>
+                        <td>Email</td>
+                        <td><span class="status-badge status-todo">Placeholder</span></td>
+                    </tr>
+                    <tr>
+                        <td>Child Profile</td>
+                        <td><code>/(tabs)/child-profile</code></td>
+                        <td>Account Child</td>
+                        <td><span class="status-badge status-todo">Placeholder</span></td>
+                    </tr>
+                    <tr>
+                        <td>Help</td>
+                        <td><code>/(tabs)/help</code></td>
+                        <td>Help Circle</td>
+                        <td><span class="status-badge status-todo">Placeholder</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>6.3 Navigation Flows</h3>
+            <div class="nav-flow">
+                <strong>Dashboard → Stories:</strong> Quick Action → Stories Categories → Story List → Story Viewer → Story Summary
+            </div>
+            <div class="nav-flow">
+                <strong>Dashboard → Messages:</strong> Message Item → Message Details
+            </div>
+            <div class="nav-flow">
+                <strong>Dashboard → Consents:</strong> Consent Item → Consent Details
+            </div>
+            <div class="nav-flow">
+                <strong>Side Drawer Navigation:</strong> Menu Button → Side Drawer → Settings/Profile/Helpline/Stories
+            </div>
+        </div>
+
+        <div class="section" id="api">
+            <h2>7. API Integration</h2>
+            
+            <h3>7.1 Services</h3>
+            <ul class="screen-list">
+                <li>
+                    <strong>userService</strong>
+                    <p>Handles user authentication, registration, profile management, and student-related operations.</p>
+                </li>
+                <li>
+                    <strong>storyService</strong>
+                    <p>Manages story-related API calls including categories, story lists, and story details.</p>
+                </li>
+                <li>
+                    <strong>storageService</strong>
+                    <p>Local storage management for tokens, user data, and student information using AsyncStorage.</p>
+                </li>
+            </ul>
+
+            <h3>7.2 Key API Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>User Service</td>
+                        <td>Login</td>
+                        <td>Phone number and OTP authentication</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>User Service</td>
+                        <td>Registration</td>
+                        <td>New user registration</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>User Service</td>
+                        <td>Dashboard</td>
+                        <td>Load dashboard data (icons, albums, fees, messages, events, consents)</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>User Service</td>
+                        <td>Message Details</td>
+                        <td>Get detailed message information</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Story Service</td>
+                        <td>Get Categories</td>
+                        <td>Fetch story categories</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Story Service</td>
+                        <td>Get Story List</td>
+                        <td>Get stories in a category</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Story Service</td>
+                        <td>Get Image Story</td>
+                        <td>Get story content and summary</td>
+                        <td><span class="status-badge status-completed">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>8. Pending Features (TODO)</h2>
+            <ul class="screen-list">
+                <li>
+                    <strong>Messages Tab</strong> - Full messages list implementation
+                </li>
+                <li>
+                    <strong>Child Profile Tab</strong> - Child profile information display
+                </li>
+                <li>
+                    <strong>Help Tab</strong> - Help and support content
+                </li>
+                <li>
+                    <strong>Quiz Functionality</strong> - Interactive quiz after story completion
+                </li>
+                <li>
+                    <strong>Vocabulary Module</strong> - Vocabulary learning interface
+                </li>
+                <li>
+                    <strong>Subscription Flow</strong> - Subscription management
+                </li>
+                <li>
+                    <strong>Album Details</strong> - Full album viewing
+                </li>
+                <li>
+                    <strong>Fee Details</strong> - Fee payment interface
+                </li>
+                <li>
+                    <strong>Event Details</strong> - Event information and RSVP
+                </li>
+                <li>
+                    <strong>Consent Response</strong> - Accept/decline consent functionality
+                </li>
+                <li>
+                    <strong>Message Reply/Forward</strong> - Message interaction features
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>9. Summary</h2>
+            <p>This documentation provides a comprehensive overview of the Hello Parent App, including all implemented screens, user flows, features, and navigation structure. The app currently has a solid foundation with authentication, dashboard, stories module, and basic messaging functionality implemented. Several features are marked as TODO and are planned for future development.</p>
+            
+            <p><strong>Last Updated:</strong> <span id="lastUpdated"></span></p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+    </script>
+</body>
+</html>
